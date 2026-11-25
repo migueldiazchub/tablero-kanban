@@ -1,0 +1,43 @@
+* {
+  margin: 0;
+  box-sizing: border-box;
+  border: 1px solid black;
+}
+
+body {
+  font-family: Inter;
+}
+
+header {
+  height: 10vh;
+}
+
+.board {
+  width: 90%;
+  margin: auto;
+
+  display: flex;
+}
+
+.board-section {
+  width: 25%;
+  min-height: 70vh;
+}
+
+.section-header {
+  height: 3rem;
+  text-align: center;
+  align-content: center;
+}
+
+.section-content {
+  padding: 0.2rem;
+}
+
+.card {
+  padding: 1rem;
+
+  border: 2px inset gray;
+  border-radius: 10px;
+  background-color: lightgray;
+}

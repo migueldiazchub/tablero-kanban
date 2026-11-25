@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page Title</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Inter"
+    />
+  </head>
+  <body>
+    <header>
+      Kanban
+      <button>Crear</button>
+    </header>
+    <main class="board">
+      <section class="board-section idea-section">
+        <h2 class="section-header">Idea</h2>
+        <div class="section-content">
+          <article class="card">
+            <h2>Título</h2>
+            <p>Mondongo mondongo mondongo</p>
+            <label>
+              Es verdad
+              <input name="mond" type="radio" />
+            </label>
+            <label>
+              No
+              <input name="mond" type="radio" />
+            </label>
+            <button class="card-delete-button">Borrar</button>
+          </article>
+        </div>
+      </section>
+      <section class="board-section todo-section">
+        <h2 class="section-header">To do</h2>
+        <div class="section-content"></div>
+      </section>
+      <section class="board-section doing-section">
+        <h2 class="section-header">Doing</h2>
+        <div class="section-content"></div>
+      </section>
+      <section class="board-section done-section">
+        <h2 class="section-header">Done</h2>
+        <div class="section-content"></div>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
