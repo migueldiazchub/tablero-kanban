@@ -13,26 +13,12 @@
   <body>
     <header>
       Kanban
-      <button>Crear</button>
+      <button onclick="createCard()">Crear</button>
     </header>
     <main class="board">
       <section class="board-section idea-section">
         <h2 class="section-header">Idea</h2>
-        <div class="section-content">
-          <article class="card">
-            <h2>Título</h2>
-            <p>Mondongo mondongo mondongo</p>
-            <label>
-              Es verdad
-              <input name="mond" type="radio" />
-            </label>
-            <label>
-              No
-              <input name="mond" type="radio" />
-            </label>
-            <button class="card-delete-button">Borrar</button>
-          </article>
-        </div>
+        <div class="section-content"></div>
       </section>
       <section class="board-section todo-section">
         <h2 class="section-header">To do</h2>
@@ -50,3 +36,19 @@
     <script src="script.js"></script>
   </body>
 </html>
+
+<!-- 
+<article class="card">
+  <h2>Título</h2>
+  <p>Mondongo mondongo mondongo</p>
+  <label>
+    Es verdad
+    <input name="mond" type="radio" />
+  </label>
+  <label>
+    No
+    <input name="mond" type="radio" />
+  </label>
+  <button class="card-delete-button">Borrar</button>
+</article>
+-->

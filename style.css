@@ -35,9 +35,19 @@ header {
 }
 
 .card {
+  height: 10rem;
   padding: 1rem;
+
+  position: relative;
+  z-index: 10;
 
   border: 2px inset gray;
   border-radius: 10px;
   background-color: lightgray;
+}
+
+.dragging {
+  position: absolute;
+  z-index: 20;
+  user-select: none;
 }
