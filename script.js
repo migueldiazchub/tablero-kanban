@@ -34,8 +34,8 @@ function createCard() {
   button.addEventListener("click", deleteCard);
   card.appendChild(button);
 
-  card.addEventListener("pointerdown", dragStart);
-  card.addEventListener("pointerup", dragStop);
+  // card.addEventListener("pointerdown", dragStart);
+  // card.addEventListener("pointerup", dragStop);
   document.querySelector(".idea-section").children[1].appendChild(card);
 }
 
@@ -43,24 +43,24 @@ function deleteCard(e) {
   e.target.closest(".card").remove();
 }
 
-function dragStart(e) {
-  e.target.classList.add("dragging");
-  dragMove(e);
-  document.addEventListener("pointermove", dragMove);
+// function dragStart(e) {
+//   e.target.classList.add("dragging");
+//   dragMove(e);
+//   document.addEventListener("pointermove", dragMove);
 
-  target.ondragstart = function () {
-    return false;
-  };
-}
+//   target.ondragstart = function () {
+//     return false;
+//   };
+// }
 
-function dragMove(e) {
-  const target = e.target;
+// function dragMove(e) {
+//   const target = e.target;
 
-  target.style.left = e.clientX - target.offsetWidth / 2 + "px";
-  target.style.top = e.clientY - target.offsetHeight / 2 + "px";
-}
+//   target.style.left = e.clientX - target.offsetWidth / 2 + "px";
+//   target.style.top = e.clientY - target.offsetHeight / 2 + "px";
+// }
 
-function dragStop(e) {
-  e.target.classList.remove("dragging");
-  document.removeEventListener("pointermove", dragMove);
-}
+// function dragStop(e) {
+//   e.target.classList.remove("dragging");
+//   document.removeEventListener("pointermove", dragMove);
+// }
