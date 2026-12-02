@@ -1,33 +1,35 @@
 let counter = 1;
 
+document.querySelector(".newcard-confirm").addEventListener("click", addCard);
+
+function addCard() {
+  const form = document.querySelector(".card-creation-form");
+  const formData = new FormData(form);
+  const card = createCardElement(formData["newtitle"], formData["newdesc"]);
+  document.querySelector(".idea-section").children[1].appendChild(card);
+}
+
 // PENDING: params (title, description, tasklist)
-function createCard() {
+function createCardElement(newtitle, newdesc) {
   const card = document.createElement("article");
   card.classList.add("card");
 
   const title = document.createElement("h2");
-  title.textContent = `Carta ${counter++}`;
+  title.textContent = `${newtitle} ${counter++}`;
   card.appendChild(title);
 
   const desc = document.createElement("p");
-  desc.textContent = "Mondongo mondongo mondongo";
+  desc.textContent = newdesc;
   card.appendChild(desc);
 
-  const label1 = document.createElement("label");
-  label1.textContent = "Es verdad";
-  const input1 = document.createElement("input");
-  input1.setAttribute("name", "mond");
-  input1.setAttribute("type", "radio");
-  label1.appendChild(input1);
-  card.appendChild(label1);
-
-  const label2 = document.createElement("label");
-  label2.textContent = "No";
-  const input2 = document.createElement("input");
-  input2.setAttribute("name", "mond");
-  input2.setAttribute("type", "radio");
-  label2.appendChild(input2);
-  card.appendChild(label2);
+  // base tarea
+  // const label = document.createElement("label");
+  // label.textContent = "Es verdad";
+  // const input = document.createElement("input");
+  // input.setAttribute("name", "mond");
+  // input.setAttribute("type", "checkbox");
+  // label.appendChild(input);
+  // card.appendChild(label);
 
   const button = document.createElement("button");
   button.textContent = "Borrar";
@@ -36,7 +38,7 @@ function createCard() {
 
   // card.addEventListener("pointerdown", dragStart);
   // card.addEventListener("pointerup", dragStop);
-  document.querySelector(".idea-section").children[1].appendChild(card);
+  return card;
 }
 
 function deleteCard(e) {

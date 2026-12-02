@@ -34,6 +34,37 @@ header {
   padding: 0.2rem;
 }
 
+/* Popup de crear tarjeta */
+.card-creation-popup {
+  width: 30vw;
+  height: 30vh;
+
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 100;
+
+  background-color: white;
+}
+
+.card-creation-popup > form,
+.newcard-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.newcard-input {
+  font-family: Inter;
+}
+
+.newcard-button {
+  width: 10rem;
+}
+
+/* Drawer lateral derecho */
 .drawer-control {
   height: 100vh;
   width: 10vw;
@@ -65,6 +96,7 @@ header {
   right: 0;
 }
 
+/* Clases de tarjetas */
 .card {
   height: 10rem;
   padding: 1rem;
@@ -81,4 +113,14 @@ header {
   position: absolute;
   z-index: 20;
   user-select: none;
+}
+
+/* Clase para blur */
+.blur {
+  filter: blur(3px);
+}
+
+/* Clase para esconder */
+.hidden {
+  display: none;
 }

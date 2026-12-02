@@ -37,6 +37,41 @@
       <div class="drawer-control"></div>
       <div class="selection-drawer"></div>
     </section>
+
+    <!-- Popup para crear idea -->
+    <section class="card-creation-popup">
+      <h2>Crear idea</h2>
+      <form class="card-creation-form">
+        <label class="newcard-label">
+          Título
+          <input
+            class="newcard-input"
+            name="newtitle"
+            type="text"
+            maxlength="100"
+            placeholder="Nombre de la idea"
+            required
+          />
+        </label>
+        <label class="newcard-label">
+          Descripción
+          <textarea
+            class="newcard-input"
+            name="newdesc"
+            type="text"
+            maxlength="500"
+            placeholder="Descripción corta"
+            required
+          ></textarea>
+        </label>
+        <button class="newcard-confirm newcard-button" type="button">
+          Añadir idea
+        </button>
+        <button class="newcard-cancel newcard-button" type="button">
+          Cancelar
+        </button>
+      </form>
+    </section>
     <script src="script.js"></script>
   </body>
 </html>
