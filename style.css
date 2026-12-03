@@ -37,7 +37,8 @@ header {
 /* Popup de crear tarjeta */
 .card-creation-popup {
   width: 30vw;
-  height: 30vh;
+  min-height: 30vh;
+  height: fit-content;
 
   position: fixed;
   top: 50%;
@@ -48,7 +49,15 @@ header {
   background-color: white;
 }
 
-.card-creation-popup > form,
+.card-creation-popup {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.card-creation-form,
 .newcard-label {
   display: flex;
   flex-direction: column;
@@ -56,8 +65,36 @@ header {
   gap: 1rem;
 }
 
+.card-creation-form {
+  width: 80%;
+}
+
 .newcard-input {
   font-family: Inter;
+  resize: none;
+}
+
+.newcard-tasklist {
+  width: 100%;
+  padding: 0;
+
+  list-style: none;
+}
+
+.newcard-tasklist > li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.newcard-tasklist input {
+  width: 100%;
+}
+
+.card-creation-popup > div {
+  width: 60%;
+  display: flex;
+  justify-content: space-between;
 }
 
 .newcard-button {

@@ -27,6 +27,40 @@ function toggleAddMenu() {
   }
 }
 
+document.querySelector(".newcard-add-task").addEventListener("click", addTask);
+
+function addTask(e) {
+  const task = document.createElement("li");
+  const taskNumber = e.target.closest("ul").querySelectorAll("li").length + 1;
+
+  const input = document.createElement("input");
+  input.classList.add("newcard-input");
+  input.value = `Tarea ${taskNumber}`;
+  task.appendChild(input);
+
+  const deleteButton = document.createElement("button");
+  deleteButton.classList.add("newcard-delete-task");
+  deleteButton.setAttribute("type", "button");
+  deleteButton.textContent = "Borrar";
+  deleteButton.addEventListener("click", deleteTask);
+  task.appendChild(deleteButton);
+
+  e.target.closest("ul").insertBefore(task, e.target);
+
+  // <li>
+  //   <input
+  //     class="newcard-input"
+  //     type="text"
+  //     maxlength="80"
+  //     placeholder="Nueva tarea"
+  //   /><button class="newcard-delete-task" type="button">Borrar</button>
+  // </li>
+}
+
+function deleteTask(e) {
+  e.target.closest("li").remove();
+}
+
 // Recibe los datos de una nueva tarea y devuelve un elemento html compuesto
 // PENDING: params (title, description, tasklist)
 function createCardElement(newtitle, newdesc) {
