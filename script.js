@@ -1,14 +1,33 @@
 let counter = 1;
 
+// Gestión de los eventos relacionados con crear una tarjeta o cancelar la creación
+document
+  .querySelector(".newcard-start")
+  .addEventListener("click", toggleAddMenu);
 document.querySelector(".newcard-confirm").addEventListener("click", addCard);
+document
+  .querySelector(".newcard-cancel")
+  .addEventListener("click", toggleAddMenu);
 
-function addCard() {
-  const form = document.querySelector(".card-creation-form");
-  const formData = new FormData(form);
-  const card = createCardElement(formData["newtitle"], formData["newdesc"]);
-  document.querySelector(".idea-section").children[1].appendChild(card);
+// Cambia entre enseñar el popup de crear tarjeta con blur de fondo o esconder el popup
+function toggleAddMenu() {
+  document.querySelector("header").classList.toggle("blur");
+  document.querySelector("main").classList.toggle("blur");
+  document.querySelector(".card-creation-popup").classList.toggle("hidden");
+  if (
+    document.querySelector(".card-creation-popup").classList.contains("hidden")
+  ) {
+    document
+      .querySelector(".newcard-start")
+      .addEventListener("click", toggleAddMenu);
+  } else {
+    document
+      .querySelector(".newcard-start")
+      .removeEventListener("click", toggleAddMenu);
+  }
 }
 
+// Recibe los datos de una nueva tarea y devuelve un elemento html compuesto
 // PENDING: params (title, description, tasklist)
 function createCardElement(newtitle, newdesc) {
   const card = document.createElement("article");
@@ -41,6 +60,24 @@ function createCardElement(newtitle, newdesc) {
   return card;
 }
 
+// Añade el nuevo elemento tras recibir los datos del formulario y pasarlos a la
+// función que lo crea
+// PENDING: restrict on empty values
+function addCard() {
+  const form = document.querySelector(".card-creation-form");
+  const formData = new FormData(form);
+  const card = createCardElement(
+    formData.get("newtitle"),
+    formData.get("newdesc"),
+  );
+  form.querySelector("input").value = "";
+  form.querySelector("textarea").value = "";
+
+  document.querySelector(".idea-section").children[1].appendChild(card);
+  toggleAddMenu();
+}
+
+// Borra una tarjeta
 function deleteCard(e) {
   e.target.closest(".card").remove();
 }
