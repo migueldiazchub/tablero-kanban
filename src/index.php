@@ -1,10 +1,13 @@
+<?php
+?>
+
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Page Title</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="/src/css/style.css" />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css?family=Inter"
@@ -78,7 +81,7 @@
         </button>
       </div>
     </section>
-    <script src="script.js"></script>
+    <script src="/src/scripts/script.js"></script>
   </body>
 </html>
 

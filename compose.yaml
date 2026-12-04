@@ -1,0 +1,13 @@
+services:
+  web:
+    build:
+      context: ./
+    container_name: tablero-kanban
+    restart: always
+    ports:
+      - 3000:80
+    volumes:
+      - ./:/var/www/html
+
+volumes:
+  html: {}

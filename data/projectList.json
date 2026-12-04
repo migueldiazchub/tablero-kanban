@@ -1,0 +1,20 @@
+[
+  {
+    "project_id": "p12345",
+    "project_name": "example",
+    "owner": "owner1",
+    "guests": ["guest1"]
+  },
+  {
+    "project_id": "p12345",
+    "project_name": "new_project",
+    "owner": "owner1",
+    "guests": []
+  },
+  {
+    "project_id": "p12345",
+    "project_name": "example",
+    "owner": "guest1",
+    "guests": ["bitchass1", "owner1"]
+  }
+]

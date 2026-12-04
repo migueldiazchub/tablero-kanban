@@ -67,7 +67,6 @@ function deleteTask(e) {
  * @param {String[]} tasklist
  * @returns Element
  */
-
 function createCardElement(newtitle, newdesc, tasklist) {
   // Elemento article contenedor raíz
   const card = document.createElement("article");
