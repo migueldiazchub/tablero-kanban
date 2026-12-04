@@ -32,6 +32,44 @@ header {
 
 .section-content {
   padding: 0.2rem;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+/* Clases de tarjetas */
+.card {
+  min-height: 10rem;
+  height: fit-content;
+  padding: 1rem;
+
+  position: relative;
+  z-index: 10;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  border: 2px outset gray;
+  border-radius: 10px;
+  background-color: lightgray;
+}
+
+.card ul {
+  padding: 0;
+  list-style: none;
+}
+
+.card label {
+  display: flex;
+  justify-content: space-between;
+}
+
+.dragging {
+  position: absolute;
+  z-index: 20;
+  user-select: none;
 }
 
 /* Popup de crear tarjeta */
@@ -131,25 +169,6 @@ header {
 .drawer-control:hover ~ .selection-drawer,
 .selection-drawer:hover {
   right: 0;
-}
-
-/* Clases de tarjetas */
-.card {
-  height: 10rem;
-  padding: 1rem;
-
-  position: relative;
-  z-index: 10;
-
-  border: 2px inset gray;
-  border-radius: 10px;
-  background-color: lightgray;
-}
-
-.dragging {
-  position: absolute;
-  z-index: 20;
-  user-select: none;
 }
 
 /* Clase para blur */

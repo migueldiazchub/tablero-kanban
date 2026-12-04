@@ -10,6 +10,8 @@ document
   .addEventListener("click", toggleAddMenu);
 
 // Cambia entre enseñar el popup de crear tarjeta con blur de fondo o esconder el popup
+// No borra los datos introducidos al cancelar pero sí limpia los inputs al introducir
+// Este comportamiento se controla en la función addCard();
 function toggleAddMenu() {
   document.querySelector("header").classList.toggle("blur");
   document.querySelector("main").classList.toggle("blur");
@@ -27,15 +29,19 @@ function toggleAddMenu() {
   }
 }
 
+// Evento para crear una tarea dentro de una tarjeta
 document.querySelector(".newcard-add-task").addEventListener("click", addTask);
 
+// Genera un input para añadir una tarea a la tarjeta
 function addTask(e) {
   const task = document.createElement("li");
-  const taskNumber = e.target.closest("ul").querySelectorAll("li").length + 1;
 
   const input = document.createElement("input");
   input.classList.add("newcard-input");
-  input.value = `Tarea ${taskNumber}`;
+  input.setAttribute("name", "newtask");
+  input.setAttribute("type", "text");
+  input.setAttribute("maxlength", "80");
+  input.setAttribute("placeholder", "Nueva tarea");
   task.appendChild(input);
 
   const deleteButton = document.createElement("button");
@@ -45,45 +51,67 @@ function addTask(e) {
   deleteButton.addEventListener("click", deleteTask);
   task.appendChild(deleteButton);
 
-  e.target.closest("ul").insertBefore(task, e.target);
-
-  // <li>
-  //   <input
-  //     class="newcard-input"
-  //     type="text"
-  //     maxlength="80"
-  //     placeholder="Nueva tarea"
-  //   /><button class="newcard-delete-task" type="button">Borrar</button>
-  // </li>
+  e.target.previousElementSibling.appendChild(task);
 }
 
+// Borra uno de los inputs
 function deleteTask(e) {
   e.target.closest("li").remove();
 }
 
 // Recibe los datos de una nueva tarea y devuelve un elemento html compuesto
-// PENDING: params (title, description, tasklist)
-function createCardElement(newtitle, newdesc) {
+/**
+ *
+ * @param {String} newtitle
+ * @param {String} newdesc
+ * @param {String[]} tasklist
+ * @returns Element
+ */
+
+function createCardElement(newtitle, newdesc, tasklist) {
+  // Elemento article contenedor raíz
   const card = document.createElement("article");
   card.classList.add("card");
 
+  // Título y descripción opcional
   const title = document.createElement("h2");
   title.textContent = `${newtitle} ${counter++}`;
   card.appendChild(title);
 
-  const desc = document.createElement("p");
-  desc.textContent = newdesc;
-  card.appendChild(desc);
+  if (newdesc.trim().length > 0) {
+    const desc = document.createElement("p");
+    desc.textContent = newdesc;
+    card.appendChild(desc);
+  }
 
-  // base tarea
-  // const label = document.createElement("label");
-  // label.textContent = "Es verdad";
-  // const input = document.createElement("input");
-  // input.setAttribute("name", "mond");
-  // input.setAttribute("type", "checkbox");
-  // label.appendChild(input);
-  // card.appendChild(label);
+  // Lista de tareas si existe alguna
+  if (tasklist.length > 0 && tasklist !== undefined) {
+    const taskList = document.createElement("ul");
+    // Lee cada tarea recibida pero no la añade si está vacía
+    for (const task of tasklist) {
+      if (task.trim().length > 0) {
+        const listItem = document.createElement("li");
 
+        const label = document.createElement("label");
+        label.textContent = task;
+        const input = document.createElement("input");
+        input.setAttribute("name", "task");
+        input.setAttribute("type", "checkbox");
+        label.appendChild(input);
+
+        listItem.appendChild(label);
+        taskList.appendChild(listItem);
+      }
+    }
+
+    // Última comprobación para no añadir una lista de tareas vacía
+    if (taskList.querySelector("li") !== null) {
+      card.appendChild(document.createElement("hr"));
+      card.appendChild(taskList);
+    }
+  }
+
+  // Botón para borrar la tarjeta
   const button = document.createElement("button");
   button.textContent = "Borrar";
   button.addEventListener("click", deleteCard);
@@ -96,16 +124,29 @@ function createCardElement(newtitle, newdesc) {
 
 // Añade el nuevo elemento tras recibir los datos del formulario y pasarlos a la
 // función que lo crea
-// PENDING: restrict on empty values
 function addCard() {
-  const form = document.querySelector(".card-creation-form");
-  const formData = new FormData(form);
+  const mainForm = document.querySelector(".card-creation-form");
+  const cardDataMain = new FormData(mainForm);
+
+  if (cardDataMain.get("newtitle").trim().length == 0) {
+    return;
+  }
+
+  const taskForm = document.querySelector(".tasklist-form");
+  const cardDataTasks = new FormData(taskForm);
+
   const card = createCardElement(
-    formData.get("newtitle"),
-    formData.get("newdesc"),
+    cardDataMain.get("newtitle"),
+    cardDataMain.get("newdesc"),
+    cardDataTasks.getAll("newtask"),
   );
-  form.querySelector("input").value = "";
-  form.querySelector("textarea").value = "";
+
+  mainForm.querySelector("input").value = "";
+  mainForm.querySelector("textarea").value = "";
+
+  const cleanTaskList = document.createElement("ul");
+  cleanTaskList.classList.add("newcard-tasklist");
+  taskForm.replaceChild(cleanTaskList, taskForm.querySelector("ul"));
 
   document.querySelector(".idea-section").children[1].appendChild(card);
   toggleAddMenu();
