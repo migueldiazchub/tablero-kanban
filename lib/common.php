@@ -17,3 +17,14 @@ function getFile($location)
     fclose($file);
     return $data;
 }
+
+function writeFile($location, $data)
+{
+    try {
+        $file = fopen($location, "w");
+        $data = fwrite($file, $data);
+        fclose($file);
+    } catch (Exception $e) {
+        echo $e;
+    }
+}

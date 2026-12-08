@@ -176,8 +176,7 @@ header {
 .drawer-control {
   height: 100vh;
   width: 10vw;
-  background-color: aquamarine;
-  opacity: 0.3;
+  opacity: 0;
 
   position: fixed;
   top: 0;

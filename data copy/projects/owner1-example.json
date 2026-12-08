@@ -1,5 +1,6 @@
 {
   "project_id": "p12345",
+  "project_name": "example",
   "cards": [
     {
       "section": "idea",
@@ -12,7 +13,20 @@
       "section": "idea",
       "title": "Drink water idea",
       "description": "mmm ye water mmmm tasty i love water lmao",
-      "tasklist": [],
+      "tasklist": [
+        {
+          "task": "get the hell up",
+          "check": false
+        },
+        {
+          "task": "drinky drinky",
+          "check": false
+        },
+        {
+          "task": "tasty",
+          "check": true
+        }
+      ],
       "created_on": "2026-12-04"
     },
     {

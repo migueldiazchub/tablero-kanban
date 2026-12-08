@@ -35,6 +35,7 @@ foreach ($projectList as $project) {
   <header>
     Kanban <?php echo $_SESSION["username"]; ?>
     <button class="newcard-start">Crear</button>
+    <button class="logout">Cerrar sesión</button>
   </header>
   <main class="board">
     <section class="board-section idea-section">

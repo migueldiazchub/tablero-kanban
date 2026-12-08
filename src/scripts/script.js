@@ -1,11 +1,9 @@
-let counter = 1;
-
 document.addEventListener("DOMContentLoaded", loadProject);
 
 // Manda una petición GET al php que carga el json del proyecto
 async function getProjectJson() {
   const urlParams = new URLSearchParams(document.location.search);
-  const url = `/lib/data.php?owner=${urlParams.get("owner")}&pname=${urlParams.get("pname")}`;
+  const url = `/lib/loadProject.php?owner=${urlParams.get("owner")}&pname=${urlParams.get("pname")}`;
   try {
     const response = await fetch(url);
     if (!response.ok) {
@@ -20,6 +18,10 @@ async function getProjectJson() {
 
 // Crea una tarjeta por cada objeto correspondiente del json y las introduce en su sección correspondiente
 async function loadProject() {
+  if (!document.location.search) {
+    return;
+  }
+
   const projectData = await getProjectJson();
   if (!projectData) {
     alert("Error al cargar el proyecto");
@@ -46,6 +48,31 @@ async function loadProject() {
         board[cardData.section].children[1].appendChild(card);
       }
     }
+  }
+}
+
+// Nuevo evento que se dispara al actualizar algo en el tablón
+const update = new Event("update");
+document.addEventListener("update", sendCardData);
+
+async function sendCardData() {
+  const urlParams = new URLSearchParams(document.location.search);
+  const fileLocation = `${urlParams.get("owner")}-${urlParams.get("pname")}.json`;
+  const cardString = getCurrentCards();
+  try {
+    const response = await fetch("/lib/saveProject.php", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ location: fileLocation, cards: cardString }),
+    });
+    if (!response.ok) {
+      throw new Error("Nope");
+    }
+    console.log(await response.text());
+  } catch (err) {
+    console.error(err);
   }
 }
 
@@ -139,7 +166,7 @@ function createCardElement(newtitle, newdesc, tasklist) {
 
   // Título y descripción opcional
   const title = document.createElement("h3");
-  title.textContent = `${newtitle.trim()} ${counter++}`;
+  title.textContent = `${newtitle.trim()}`;
   card.appendChild(title);
 
   if (newdesc.trim().length > 0) {
@@ -169,6 +196,9 @@ function createCardElement(newtitle, newdesc, tasklist) {
         input.setAttribute("name", "task");
         input.setAttribute("type", "checkbox");
         input.checked = check;
+        input.addEventListener("change", function () {
+          document.dispatchEvent(update);
+        });
         label.appendChild(input);
 
         listItem.appendChild(label);
@@ -222,11 +252,13 @@ function addCard() {
 
   document.querySelector(".idea-section").children[1].appendChild(card);
   toggleAddMenu();
+  document.dispatchEvent(update);
 }
 
 // Borra una tarjeta
 function deleteCard(e) {
   e.target.closest(".card").remove();
+  document.dispatchEvent(update);
 }
 
 // function dragStart(e) {
@@ -250,3 +282,62 @@ function deleteCard(e) {
 //   e.target.classList.remove("dragging");
 //   document.removeEventListener("pointermove", dragMove);
 // }
+
+class Card {
+  constructor(section, title, description, tasklist) {
+    this.section = section;
+    this.title = title;
+    this.description = description;
+    this.tasklist = tasklist;
+  }
+}
+
+function getSectionName(section) {
+  if (section.classList.contains("idea-section")) {
+    return "idea";
+  }
+  if (section.classList.contains("todo-section")) {
+    return "todo";
+  }
+  if (section.classList.contains("doing-section")) {
+    return "doing";
+  }
+  if (section.classList.contains("done-section")) {
+    return "done";
+  }
+}
+
+// Devuelve un array con los datos de las tarjetas necesarios para guardarlas
+function getCurrentCards() {
+  const cardElements = document.querySelectorAll(".card");
+  const cardList = [];
+  for (let card of cardElements) {
+    const section = getSectionName(card.closest("section"));
+
+    const title = card.querySelector("h3").textContent;
+
+    let desc = card.querySelector("p");
+    if (desc === null) {
+      desc = "";
+    } else {
+      desc = desc.textContent;
+    }
+
+    let tasklist = [];
+    const tasklistElement = card.querySelector("ul");
+    if (tasklistElement !== null) {
+      const listItems = tasklistElement.querySelectorAll("label");
+      for (const item of listItems) {
+        const task = {
+          task: item.textContent,
+          check: item.querySelector("input").checked,
+        };
+        tasklist.push(task);
+      }
+    }
+
+    cardList.push(new Card(section, title, desc, tasklist));
+  }
+
+  return cardList;
+}
