@@ -2,6 +2,7 @@ let counter = 1;
 
 document.addEventListener("DOMContentLoaded", loadProject);
 
+// Manda una petición GET al php que carga el json del proyecto
 async function getProjectJson() {
   const urlParams = new URLSearchParams(document.location.search);
   const url = `/lib/data.php?owner=${urlParams.get("owner")}&pname=${urlParams.get("pname")}`;
@@ -13,29 +14,56 @@ async function getProjectJson() {
     return await response.json();
   } catch (err) {
     console.error(err);
+    return null;
   }
 }
 
+// Crea una tarjeta por cada objeto correspondiente del json y las introduce en su sección correspondiente
 async function loadProject() {
-  const board = {
-    idea: document.querySelector(".idea-section"),
-    todo: document.querySelector(".todo-section"),
-    doing: document.querySelector(".doing-section"),
-    done: document.querySelector(".done-section"),
-  };
-
   const projectData = await getProjectJson();
-  let projectCards = projectData.cards;
-  for (let cardData of projectCards) {
-    const card = createCardElement(
-      cardData.title,
-      cardData.description,
-      cardData.tasklist,
-    );
+  if (!projectData) {
+    alert("Error al cargar el proyecto");
+  } else {
+    document.querySelector("title").innerHTML = projectData.project_name;
+    if (projectData.cards[0] === undefined) {
+      // alert("El proyecto está vacío");
+    } else {
+      const board = {
+        idea: document.querySelector(".idea-section"),
+        todo: document.querySelector(".todo-section"),
+        doing: document.querySelector(".doing-section"),
+        done: document.querySelector(".done-section"),
+      };
 
-    board[cardData.section].children[1].appendChild(card);
+      let projectCards = projectData.cards;
+      for (let cardData of projectCards) {
+        const card = createCardElement(
+          cardData.title,
+          cardData.description,
+          cardData.tasklist,
+        );
+
+        board[cardData.section].children[1].appendChild(card);
+      }
+    }
   }
 }
+
+// Eventos para cambiar entre ver proyectos propios o compartidos en el cajón derecho
+document.querySelector(".toggle-owned").addEventListener("click", function () {
+  this.classList.add("ownership-selected");
+  const content = this.closest("div");
+  content.querySelector(".toggle-guest").classList.remove("ownership-selected");
+  content.querySelector(".owned-project-list").classList.remove("hidden");
+  content.querySelector(".guest-project-list").classList.add("hidden");
+});
+document.querySelector(".toggle-guest").addEventListener("click", function () {
+  this.classList.add("ownership-selected");
+  const content = this.closest("div");
+  content.querySelector(".toggle-owned").classList.remove("ownership-selected");
+  content.querySelector(".guest-project-list").classList.remove("hidden");
+  content.querySelector(".owned-project-list").classList.add("hidden");
+});
 
 // Cambia entre enseñar el popup de crear tarjeta con blur de fondo o esconder el popup
 // No borra los datos introducidos al cancelar pero sí limpia los inputs al introducir
@@ -110,7 +138,7 @@ function createCardElement(newtitle, newdesc, tasklist) {
   card.classList.add("card");
 
   // Título y descripción opcional
-  const title = document.createElement("h2");
+  const title = document.createElement("h3");
   title.textContent = `${newtitle.trim()} ${counter++}`;
   card.appendChild(title);
 

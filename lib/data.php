@@ -1,14 +1,5 @@
 <?php
-function testInput($data)
-{
-    if ($data == NULL) {
-        return "";
-    }
-    $data = trim($data);
-    $data = stripslashes($data);
-    $data = htmlspecialchars($data);
-    return $data;
-}
+require "common.php";
 
 function getProject()
 {
@@ -16,9 +7,7 @@ function getProject()
         $owner = testInput($_GET["owner"]);
         $pname = testInput($_GET["pname"]);
 
-        $pListFile = fopen("../data/projectList.json", "r");
-        $pList = json_decode(fread($pListFile, filesize("../data/projectList.json")));
-        fclose($pListFile);
+        $pList = json_decode(getFile("../data/projectList.json"));
 
         $exists = false;
         $projectFileName = "";
@@ -26,15 +15,14 @@ function getProject()
             if ($project->owner === $owner && $project->project_name === $pname) {
                 $exists = true;
                 $projectFileName = "$owner-$pname.json";
+                break;
             }
         }
 
         if (!$exists) {
             throw new Exception("El proyecto no existe");
         } else {
-            $projectFile = fopen("../data/projects/$projectFileName", "r");
-            $projectData = fread($projectFile, filesize("../data/projects/$projectFileName"));
-            fclose($projectFile);
+            $projectData = getFile("../data/projects/$projectFileName");
             echo $projectData;
         }
     } catch (Exception $e) {

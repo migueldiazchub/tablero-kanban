@@ -1,5 +1,6 @@
 {
   "project_id": "p12345",
+  "project_name": "example",
   "cards": [
     {
       "section": "idea",
