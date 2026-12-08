@@ -1,13 +1,41 @@
 let counter = 1;
 
-// Gestión de los eventos relacionados con crear una tarjeta o cancelar la creación
-document
-  .querySelector(".newcard-start")
-  .addEventListener("click", toggleAddMenu);
-document.querySelector(".newcard-confirm").addEventListener("click", addCard);
-document
-  .querySelector(".newcard-cancel")
-  .addEventListener("click", toggleAddMenu);
+document.addEventListener("DOMContentLoaded", loadProject);
+
+async function getProjectJson() {
+  const urlParams = new URLSearchParams(document.location.search);
+  const url = `/lib/data.php?owner=${urlParams.get("owner")}&pname=${urlParams.get("pname")}`;
+  try {
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error("Nope");
+    }
+    return await response.json();
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+async function loadProject() {
+  const board = {
+    idea: document.querySelector(".idea-section"),
+    todo: document.querySelector(".todo-section"),
+    doing: document.querySelector(".doing-section"),
+    done: document.querySelector(".done-section"),
+  };
+
+  const projectData = await getProjectJson();
+  let projectCards = projectData.cards;
+  for (let cardData of projectCards) {
+    const card = createCardElement(
+      cardData.title,
+      cardData.description,
+      cardData.tasklist,
+    );
+
+    board[cardData.section].children[1].appendChild(card);
+  }
+}
 
 // Cambia entre enseñar el popup de crear tarjeta con blur de fondo o esconder el popup
 // No borra los datos introducidos al cancelar pero sí limpia los inputs al introducir
@@ -28,6 +56,15 @@ function toggleAddMenu() {
       .removeEventListener("click", toggleAddMenu);
   }
 }
+
+// Gestión de los eventos relacionados con crear una tarjeta o cancelar la creación
+document
+  .querySelector(".newcard-start")
+  .addEventListener("click", toggleAddMenu);
+document.querySelector(".newcard-confirm").addEventListener("click", addCard);
+document
+  .querySelector(".newcard-cancel")
+  .addEventListener("click", toggleAddMenu);
 
 // Evento para crear una tarea dentro de una tarjeta
 document.querySelector(".newcard-add-task").addEventListener("click", addTask);
@@ -74,7 +111,7 @@ function createCardElement(newtitle, newdesc, tasklist) {
 
   // Título y descripción opcional
   const title = document.createElement("h2");
-  title.textContent = `${newtitle} ${counter++}`;
+  title.textContent = `${newtitle.trim()} ${counter++}`;
   card.appendChild(title);
 
   if (newdesc.trim().length > 0) {
@@ -87,7 +124,14 @@ function createCardElement(newtitle, newdesc, tasklist) {
   if (tasklist.length > 0 && tasklist !== undefined) {
     const taskList = document.createElement("ul");
     // Lee cada tarea recibida pero no la añade si está vacía
-    for (const task of tasklist) {
+    for (let task of tasklist) {
+      let check = false;
+      // La tarea puede venir de un objeto al cargar, en cuyo caso hay que sacar sus datos
+      if (typeof task === "object") {
+        check = task.check;
+        task = task.task;
+      }
+
       if (task.trim().length > 0) {
         const listItem = document.createElement("li");
 
@@ -96,6 +140,7 @@ function createCardElement(newtitle, newdesc, tasklist) {
         const input = document.createElement("input");
         input.setAttribute("name", "task");
         input.setAttribute("type", "checkbox");
+        input.checked = check;
         label.appendChild(input);
 
         listItem.appendChild(label);

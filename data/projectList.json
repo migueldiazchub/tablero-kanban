@@ -1,20 +1,20 @@
 [
   {
     "project_id": "p12345",
-    "project_name": "example",
     "owner": "owner1",
+    "project_name": "example",
     "guests": ["guest1"]
   },
   {
-    "project_id": "p12345",
-    "project_name": "new_project",
+    "project_id": "p12346",
     "owner": "owner1",
+    "project_name": "new_project",
     "guests": []
   },
   {
-    "project_id": "p12345",
-    "project_name": "example",
+    "project_id": "p12347",
     "owner": "guest1",
-    "guests": ["bitchass1", "owner1"]
+    "project_name": "example",
+    "guests": ["guest2", "owner1"]
   }
 ]
