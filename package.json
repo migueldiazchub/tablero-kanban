@@ -1,0 +1,27 @@
+{
+  "name": "tablero_kanban",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/migueldiazchub/tablero-kanban#readme",
+  "bugs": {
+    "url": "https://github.com/migueldiazchub/tablero-kanban/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/migueldiazchub/tablero-kanban.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "directories": {
+    "lib": "lib"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "sortablejs": "^1.15.7"
+  },
+  "devDependencies": {}
+}

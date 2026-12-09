@@ -179,7 +179,7 @@ foreach ($projectList as $project) {
   </dialog>
 
   <!-- Ventana de invitados -->
-  <dialog class="invited-menu hidden">
+  <dialog class="invited-menu-popup hidden">
     <h2>Invitados</h2>
     <ul class="invited-list">
       <?php
@@ -204,15 +204,21 @@ foreach ($projectList as $project) {
       </div>
     </form>
     <div>
-      <button class="invited-add newproject-button" type="button">
+      <button class="invited-add" type="button">
         Añadir invitado
       </button>
-      <button class="invited-close newproject-button" type="button">
+      <button class="invited-close" type="button">
         Cerrar
       </button>
     </div>
   </dialog>
   <script src="/src/scripts/script.js"></script>
+  <?php
+    if($isOwner){
+      echo '<script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>';
+      echo '<script src="/src/scripts/draggable.js"></script>';
+    }
+  ?>
 </body>
 
 </html>

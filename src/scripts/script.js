@@ -92,7 +92,18 @@ document.querySelector(".toggle-guest").addEventListener("click", function () {
   content.querySelector(".owned-project-list").classList.add("hidden");
 });
 
-// Popup de crear proyecto
+// Eventos para crear proyecto
+document
+  .querySelector(".newproject-start")
+  .addEventListener("click", toggleProjectMenu);
+document
+  .querySelector(".newproject-confirm")
+  .addEventListener("click", createProject);
+document
+  .querySelector(".newproject-cancel")
+  .addEventListener("click", toggleProjectMenu);
+
+// Control de popup de crear proyecto
 function toggleProjectMenu() {
   document.querySelector("header").classList.toggle("blur");
   document.querySelector("main").classList.toggle("blur");
@@ -112,18 +123,65 @@ function toggleProjectMenu() {
   }
 }
 
-// Eventos para crear proyecto
-document
-  .querySelector(".newproject-start")
-  .addEventListener("click", toggleProjectMenu);
-document
-  .querySelector(".newproject-confirm")
-  .addEventListener("click", createProject);
-document
-  .querySelector(".newproject-cancel")
-  .addEventListener("click", toggleProjectMenu);
-
+// PENDING: creating project not defined
 async function createProject() {}
+
+// Eventos relacionados con la lista de invitados
+document
+  .querySelector(".invite-menu-toggle")
+  .addEventListener("click", toggleInviteMenu);
+document
+  .querySelector(".invited-close")
+  .addEventListener("click", toggleInviteMenu);
+
+document
+  .querySelector(".invited-add")
+  .addEventListener("click", toggleNewInvite);
+document
+  .querySelector(".newinvite-cancel")
+  .addEventListener("click", toggleNewInvite);
+
+document
+  .querySelector(".newinvite-confirm")
+  .addEventListener("click", sendInvite);
+
+// Popup de menú de invitados
+function toggleInviteMenu() {
+  document.querySelector("header").classList.toggle("blur");
+  document.querySelector("main").classList.toggle("blur");
+  document.querySelector(".invited-menu-popup").classList.toggle("hidden");
+  if (
+    document.querySelector(".invited-menu-popup").classList.contains("hidden")
+  ) {
+    document
+      .querySelector(".invite-menu-toggle")
+      .addEventListener("click", toggleInviteMenu);
+  } else {
+    document
+      .querySelector(".invite-menu-toggle")
+      .removeEventListener("click", toggleInviteMenu);
+  }
+}
+
+function toggleNewInvite(e) {
+  e.target.closest("dialog").querySelector("form").classList.toggle("hidden");
+}
+
+function sendInvite() {
+  const url = "/lib/invite.php";
+}
+
+// Gestión de los eventos relacionados con crear una tarjeta o cancelar la creación
+document
+  .querySelector(".newcard-start")
+  .addEventListener("click", toggleAddMenu);
+document.querySelector(".newcard-confirm").addEventListener("click", addCard);
+document
+  .querySelector(".newcard-cancel")
+  .addEventListener("click", toggleAddMenu);
+
+// Evento para crear una tarea dentro de una tarjeta
+document.querySelector(".newcard-add-task").addEventListener("click", addTask);
 
 // Cambia entre enseñar el popup de crear tarjeta con blur de fondo o esconder el popup
 // No borra los datos introducidos al cancelar pero sí limpia los inputs al introducir
@@ -144,18 +202,6 @@ function toggleAddMenu() {
       .removeEventListener("click", toggleAddMenu);
   }
 }
-
-// Gestión de los eventos relacionados con crear una tarjeta o cancelar la creación
-document
-  .querySelector(".newcard-start")
-  .addEventListener("click", toggleAddMenu);
-document.querySelector(".newcard-confirm").addEventListener("click", addCard);
-document
-  .querySelector(".newcard-cancel")
-  .addEventListener("click", toggleAddMenu);
-
-// Evento para crear una tarea dentro de una tarjeta
-document.querySelector(".newcard-add-task").addEventListener("click", addTask);
 
 // Genera un input para añadir una tarea a la tarjeta
 function addTask(e) {
