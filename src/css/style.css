@@ -178,6 +178,12 @@ header {
   min-height: 30vh;
   height: fit-content;
 
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+
   position: fixed;
   top: 50%;
   left: 50%;
@@ -185,14 +191,6 @@ header {
   z-index: 100;
 
   background-color: white;
-}
-
-.project-creation-popup {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
 }
 
 .project-creation-form,
@@ -210,6 +208,52 @@ header {
 .newproject-input {
   font-family: Inter;
   resize: none;
+}
+
+/* Popup de ver invitados */
+.invited-menu {
+  width: 20vw;
+  height: fit-content;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 100;
+
+  background-color: white;
+}
+
+.invited-list {
+  padding: 0;
+  list-style: none;
+}
+
+.invitation-form {
+  width: 70%;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.invitation-form > input {
+  font-family: Inter;
+}
+
+.invitation-form > div {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.invitation-form button {
+  width: 50%;
 }
 
 /* Drawer lateral derecho */

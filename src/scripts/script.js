@@ -252,8 +252,6 @@ function createCardElement(newtitle, newdesc, tasklist) {
   button.addEventListener("click", deleteCard);
   card.appendChild(button);
 
-  // card.addEventListener("pointerdown", dragStart);
-  // card.addEventListener("pointerup", dragStop);
   return card;
 }
 
@@ -294,28 +292,7 @@ function deleteCard(e) {
   document.dispatchEvent(update);
 }
 
-// function dragStart(e) {
-//   e.target.classList.add("dragging");
-//   dragMove(e);
-//   document.addEventListener("pointermove", dragMove);
-
-//   target.ondragstart = function () {
-//     return false;
-//   };
-// }
-
-// function dragMove(e) {
-//   const target = e.target;
-
-//   target.style.left = e.clientX - target.offsetWidth / 2 + "px";
-//   target.style.top = e.clientY - target.offsetHeight / 2 + "px";
-// }
-
-// function dragStop(e) {
-//   e.target.classList.remove("dragging");
-//   document.removeEventListener("pointermove", dragMove);
-// }
-
+// Clase de tarjeta de javascript para guardar sus datos
 class Card {
   constructor(section, title, description, tasklist) {
     this.section = section;

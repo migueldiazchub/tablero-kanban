@@ -8,6 +8,33 @@
       "description": "ayyy lmao",
       "tasklist": [],
       "created_on": "2026-12-04"
+    },
+    {
+      "section": "todo",
+      "title": "App(Repo)",
+      "description": "Documentación técnica",
+      "tasklist": [
+        {
+          "task": "principales funciones",
+          "check": false
+        },
+        {
+          "task": "diagrama de clases",
+          "check": false
+        },
+        {
+          "task": "problemas y soluciiones",
+          "check": false
+        }
+      ],
+      "created_on": "2026-12-04"
+    },
+    {
+      "section": "todo",
+      "title": "video",
+      "description": "con audio",
+      "tasklist": [],
+      "created_on": "2026-12-04"
     }
   ]
 }

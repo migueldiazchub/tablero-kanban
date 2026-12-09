@@ -5,9 +5,19 @@ require "../lib/common.php";
 $projectList = json_decode(getFile("../data/projectList.json"));
 $ownedProjects = [];
 $guestProjects = [];
+$currentProject = "";
+$isOwner = false;
 foreach ($projectList as $project) {
+  if($project->owner === $_GET["owner"] && $project->project_name === $_GET["pname"]){
+    $currentProject = $project;
+  }
+
   if ($project->owner === $_SESSION["username"]) {
     $ownedProjects[] = $project->project_name;
+
+    if($project->project_name === $_GET["pname"]){
+      $isOwner = true;
+    }
   }
 
   if (in_array($_SESSION["username"], $project->guests)) {
@@ -35,7 +45,11 @@ foreach ($projectList as $project) {
     <nav>
       <button class="newcard-start">Crear tarjeta</button>
       <button class="newproject-start">Crear proyecto</button>
-      <button class="invite-menu-toggle">Ver invitados</button>
+      <?php
+        if($isOwner){
+          echo '<button class="invite-menu-toggle">Ver invitados</button>';
+        }
+      ?>
       <button class="logout">Cerrar sesión</button>
     </nav>
   </header>
@@ -101,7 +115,7 @@ foreach ($projectList as $project) {
   </section>
 
   <!-- Popup para crear idea -->
-  <section class="card-creation-popup hidden">
+  <dialog class="card-creation-popup hidden">
     <h2>Crear idea</h2>
     <form class="card-creation-form">
       <label class="newcard-label">
@@ -137,17 +151,17 @@ foreach ($projectList as $project) {
         Cancelar
       </button>
     </div>
-  </section>
+  </dialog>
 
   <!-- Popup para crear proyecto -->
-  <section class="project-creation-popup hidden">
+  <dialog class="project-creation-popup hidden">
     <h2>Nuevo proyecto</h2>
     <form class="project-creation-form">
       <label class="newproject-label">
         Título
         <input
           class="newproject-input"
-          name="newtitle"
+          name="newproject"
           type="text"
           maxlength="100"
           placeholder="Nombre del proyecto"
@@ -162,37 +176,42 @@ foreach ($projectList as $project) {
         Cancelar
       </button>
     </div>
-  </section>
+  </dialog>
 
   <!-- Ventana de invitados -->
-  <section class="invited-menu hidden">
+  <dialog class="invited-menu hidden">
     <h2>Invitados</h2>
     <ul class="invited-list">
       <?php
-
+        if($isOwner){
+          foreach($currentProject->guests as $guest){
+            echo '<li>' . $guest . '</li>';
+          }
+        }
       ?>
     </ul>
-    <form class="project-creation-form hidden">
-      <label class="newproject-label">
-        Título
-        <input
-          class="invite-input"
-          name="newtitle"
-          type="text"
-          maxlength="100"
-          placeholder="Nombre del proyecto"
-          required />
-      </label>
+    <form class="invitation-form hidden">
+      <input
+        class="invite-input"
+        name="invited"
+        type="text"
+        maxlength="100"
+        placeholder="Nombre del usuario invitado"
+        required />
+      <div>
+        <button class="newinvite-confirm" type="button">Invitar</button>
+        <button class="newinvite-cancel" type="button">Cancelar</button>
+      </div>
     </form>
     <div>
-      <button class="newproject-confirm newproject-button" type="button">
-        Crear proyecto
+      <button class="invited-add newproject-button" type="button">
+        Añadir invitado
       </button>
-      <button class="newproject-cancel newproject-button" type="button">
-        Cancelar
+      <button class="invited-close newproject-button" type="button">
+        Cerrar
       </button>
     </div>
-  </section>
+  </dialog>
   <script src="/src/scripts/script.js"></script>
 </body>
 
