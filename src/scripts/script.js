@@ -92,6 +92,39 @@ document.querySelector(".toggle-guest").addEventListener("click", function () {
   content.querySelector(".owned-project-list").classList.add("hidden");
 });
 
+// Popup de crear proyecto
+function toggleProjectMenu() {
+  document.querySelector("header").classList.toggle("blur");
+  document.querySelector("main").classList.toggle("blur");
+  document.querySelector(".project-creation-popup").classList.toggle("hidden");
+  if (
+    document
+      .querySelector(".project-creation-popup")
+      .classList.contains("hidden")
+  ) {
+    document
+      .querySelector(".newproject-start")
+      .addEventListener("click", toggleProjectMenu);
+  } else {
+    document
+      .querySelector(".newproject-start")
+      .removeEventListener("click", toggleProjectMenu);
+  }
+}
+
+// Eventos para crear proyecto
+document
+  .querySelector(".newproject-start")
+  .addEventListener("click", toggleProjectMenu);
+document
+  .querySelector(".newproject-confirm")
+  .addEventListener("click", createProject);
+document
+  .querySelector(".newproject-cancel")
+  .addEventListener("click", toggleProjectMenu);
+
+async function createProject() {}
+
 // Cambia entre enseñar el popup de crear tarjeta con blur de fondo o esconder el popup
 // No borra los datos introducidos al cancelar pero sí limpia los inputs al introducir
 // Este comportamiento se controla en la función addCard();

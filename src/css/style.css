@@ -172,6 +172,46 @@ header {
   width: 10rem;
 }
 
+/* Popup de crear proyecto */
+.project-creation-popup {
+  width: 30vw;
+  min-height: 30vh;
+  height: fit-content;
+
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 100;
+
+  background-color: white;
+}
+
+.project-creation-popup {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.project-creation-form,
+.newproject-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.project-creation-form {
+  width: 80%;
+}
+
+.newproject-input {
+  font-family: Inter;
+  resize: none;
+}
+
 /* Drawer lateral derecho */
 .drawer-control {
   height: 100vh;

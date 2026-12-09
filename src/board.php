@@ -14,8 +14,6 @@ foreach ($projectList as $project) {
     $guestProjects[] = ["owner" => $project->owner, "pname" => $project->project_name];
   }
 }
-
-
 ?>
 
 <!doctype html>
@@ -34,8 +32,12 @@ foreach ($projectList as $project) {
 <body>
   <header>
     Kanban <?php echo $_SESSION["username"]; ?>
-    <button class="newcard-start">Crear</button>
-    <button class="logout">Cerrar sesión</button>
+    <nav>
+      <button class="newcard-start">Crear tarjeta</button>
+      <button class="newproject-start">Crear proyecto</button>
+      <button class="invite-menu-toggle">Ver invitados</button>
+      <button class="logout">Cerrar sesión</button>
+    </nav>
   </header>
   <main class="board">
     <section class="board-section idea-section">
@@ -88,6 +90,7 @@ foreach ($projectList as $project) {
             echo '<a href="/src/board.php?owner=' . $project["owner"] . '&pname=' . $project["pname"] . '">
                     <article class="project">
                       <h3 class="project-name">' . $project["pname"] . '</h3>
+                      <p>Propietario: ' . $project["owner"] . '</p>
                     </article>
                   </a>';
           }
@@ -131,6 +134,61 @@ foreach ($projectList as $project) {
         Añadir idea
       </button>
       <button class="newcard-cancel newcard-button" type="button">
+        Cancelar
+      </button>
+    </div>
+  </section>
+
+  <!-- Popup para crear proyecto -->
+  <section class="project-creation-popup hidden">
+    <h2>Nuevo proyecto</h2>
+    <form class="project-creation-form">
+      <label class="newproject-label">
+        Título
+        <input
+          class="newproject-input"
+          name="newtitle"
+          type="text"
+          maxlength="100"
+          placeholder="Nombre del proyecto"
+          required />
+      </label>
+    </form>
+    <div>
+      <button class="newproject-confirm newproject-button" type="button">
+        Crear proyecto
+      </button>
+      <button class="newproject-cancel newproject-button" type="button">
+        Cancelar
+      </button>
+    </div>
+  </section>
+
+  <!-- Ventana de invitados -->
+  <section class="invited-menu hidden">
+    <h2>Invitados</h2>
+    <ul class="invited-list">
+      <?php
+
+      ?>
+    </ul>
+    <form class="project-creation-form hidden">
+      <label class="newproject-label">
+        Título
+        <input
+          class="invite-input"
+          name="newtitle"
+          type="text"
+          maxlength="100"
+          placeholder="Nombre del proyecto"
+          required />
+      </label>
+    </form>
+    <div>
+      <button class="newproject-confirm newproject-button" type="button">
+        Crear proyecto
+      </button>
+      <button class="newproject-cancel newproject-button" type="button">
         Cancelar
       </button>
     </div>
