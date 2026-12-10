@@ -127,9 +127,12 @@ function toggleProjectMenu() {
 async function createProject() {}
 
 // Eventos relacionados con la lista de invitados
-document
-  .querySelector(".invite-menu-toggle")
-  .addEventListener("click", toggleInviteMenu);
+if (document.querySelector(".invite-menu-toggle")) {
+  document
+    .querySelector(".invite-menu-toggle")
+    .addEventListener("click", toggleInviteMenu);
+}
+
 document
   .querySelector(".invited-close")
   .addEventListener("click", toggleInviteMenu);
@@ -172,9 +175,11 @@ function sendInvite() {
 }
 
 // Gestión de los eventos relacionados con crear una tarjeta o cancelar la creación
-document
-  .querySelector(".newcard-start")
-  .addEventListener("click", toggleAddMenu);
+if (document.querySelector(".newcard-start") !== null) {
+  document
+    .querySelector(".newcard-start")
+    .addEventListener("click", toggleAddMenu);
+}
 document.querySelector(".newcard-confirm").addEventListener("click", addCard);
 document
   .querySelector(".newcard-cancel")
@@ -397,3 +402,18 @@ function getCurrentCards() {
 
   return cardList;
 }
+
+// Petición para cerrar sesión
+document.querySelector(".logout").addEventListener("click", function () {
+  window.location.href = "/lib/logout.php";
+  // try {
+  //   const response = await fetch("../lib/logout.php");
+  //   if (!response.ok) {
+  //     throw new Error("Nope");
+  //   } else {
+
+  //   }
+  // } catch (err) {
+  //   console.error(err);
+  // }
+});

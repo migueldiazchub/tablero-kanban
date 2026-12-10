@@ -10,5 +10,9 @@
   {
     "username": "guest2",
     "password": "zxczxc"
+  },
+  {
+    "username": "owner2",
+    "password": "qwerty"
   }
 ]

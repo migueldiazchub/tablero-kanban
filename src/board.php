@@ -2,22 +2,28 @@
 session_start();
 require "../lib/common.php";
 
+if (isset($_SESSION["username"])) {
+  http_response_code(401);
+}
+
 $projectList = json_decode(getFile("../data/projectList.json"));
 $ownedProjects = [];
 $guestProjects = [];
 $currentProject = "";
-$isOwner = false;
+$isOwner = null;
 foreach ($projectList as $project) {
-  if($project->owner === $_GET["owner"] && $project->project_name === $_GET["pname"]){
-    $currentProject = $project;
+  if (isset($_GET["owner"]) && isset($_GET["pname"])) {
+    if ($project->owner === $_GET["owner"] && $project->project_name === $_GET["pname"]) {
+      $currentProject = $project;
+      $isOwner = false;
+      if ($project->owner === $_SESSION["username"]) {
+        $isOwner = true;
+      }
+    }
   }
 
   if ($project->owner === $_SESSION["username"]) {
     $ownedProjects[] = $project->project_name;
-
-    if($project->project_name === $_GET["pname"]){
-      $isOwner = true;
-    }
   }
 
   if (in_array($_SESSION["username"], $project->guests)) {
@@ -41,19 +47,32 @@ foreach ($projectList as $project) {
 
 <body>
   <header>
-    Kanban <?php echo $_SESSION["username"]; ?>
+    Kanban
+    <?php
+    if ($isOwner === false) {
+      echo "Modo invitado, no se pueden cambiar las tarjetas de sitio";
+    }
+    ?>
     <nav>
-      <button class="newcard-start">Crear tarjeta</button>
       <button class="newproject-start">Crear proyecto</button>
       <?php
-        if($isOwner){
-          echo '<button class="invite-menu-toggle">Ver invitados</button>';
-        }
+      if ($isOwner) {
+        echo '<button class="newcard-start">Crear tarjeta</button>' . PHP_EOL;
+        echo '<button class="invite-menu-toggle">Ver invitados</button>';
+      }
       ?>
       <button class="logout">Cerrar sesión</button>
     </nav>
   </header>
-  <main class="board">
+  <main class="empty <?php if ($currentProject !== "") {
+                        echo 'hidden';
+                      } ?>">
+    <h2>No hay ningún proyecto abierto</h2>
+    <p>Puedes crear uno nuevo o abrir uno existente desde el panel derecho</p>
+  </main>
+  <main class="board <?php if ($currentProject === "") {
+                        echo 'hidden';
+                      } ?>">
     <section class="board-section idea-section">
       <h2 class="section-header">Idea</h2>
       <div class="section-content"></div>
@@ -80,34 +99,43 @@ foreach ($projectList as $project) {
       <hr />
       <div class="selection-content">
         <nav class="ownership-control">
-          <button class="toggle-owned ownership-toggle ownership-selected">
+          <button class="toggle-owned ownership-toggle <?php if ($isOwner !== false) echo 'ownership-selected' ?>">
             Proyectos propios
           </button>
-          <button class="toggle-guest ownership-toggle">
+          <button class="toggle-guest ownership-toggle <?php if ($isOwner === false) echo 'ownership-selected' ?>">
             Proyectos compartidos
           </button>
         </nav>
-        <section class="owned-project-list project-list">
+        <section class="owned-project-list project-list <?php if ($isOwner === false) echo 'hidden' ?>">
           <?php
-          foreach ($ownedProjects as $project) {
-            echo '<a href="/src/board.php?owner=' . $_SESSION["username"] . '&pname=' . $project . '">
-                    <article class="project">
-                      <h3 class="project-name">' . $project . '</h3>
-                    </article>
-                  </a>';
+          if (count($ownedProjects) === 0) {
+            echo "<p>No hay proyectos</p>";
+          } else {
+            foreach ($ownedProjects as $project) {
+              echo '<a href="/src/board.php?owner=' . $_SESSION["username"] . '&pname=' . $project . '">
+                <article class="project">
+                <h3 class="project-name">' . $project . '</h3>
+                </article>
+                </a>';
+            }
           }
           ?>
         </section>
-        <section class="guest-project-list project-list hidden">
+        <section class="guest-project-list project-list <?php if ($isOwner !== false) echo 'hidden' ?>">
           <?php
-          foreach ($guestProjects as $project) {
-            echo '<a href="/src/board.php?owner=' . $project["owner"] . '&pname=' . $project["pname"] . '">
+          if (count($guestProjects) === 0) {
+            echo "<p>No hay proyectos</p>";
+          } else {
+            foreach ($guestProjects as $project) {
+              echo '<a href="/src/board.php?owner=' . $project["owner"] . '&pname=' . $project["pname"] . '">
                     <article class="project">
                       <h3 class="project-name">' . $project["pname"] . '</h3>
                       <p>Propietario: ' . $project["owner"] . '</p>
                     </article>
                   </a>';
+            }
           }
+
           ?>
         </section>
       </div>
@@ -183,11 +211,11 @@ foreach ($projectList as $project) {
     <h2>Invitados</h2>
     <ul class="invited-list">
       <?php
-        if($isOwner){
-          foreach($currentProject->guests as $guest){
-            echo '<li>' . $guest . '</li>';
-          }
+      if ($isOwner) {
+        foreach ($currentProject->guests as $guest) {
+          echo '<li>' . $guest . '</li>';
         }
+      }
       ?>
     </ul>
     <form class="invitation-form hidden">
@@ -214,10 +242,10 @@ foreach ($projectList as $project) {
   </dialog>
   <script src="/src/scripts/script.js"></script>
   <?php
-    if($isOwner){
-      echo '<script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>';
-      echo '<script src="/src/scripts/draggable.js"></script>';
-    }
+  if ($isOwner) {
+    echo '<script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>';
+    echo '<script src="/src/scripts/draggable.js"></script>';
+  }
   ?>
 </body>
 

@@ -19,22 +19,14 @@ function authenticate($username, $password)
     return $userFound;
 }
 
-function clearLoginAttempt()
-{
-    unset($_POST["username"]);
-    unset($_POST["password"]);
-}
-
 $username = $password = "";
 $username = testInput($_POST["username"]);
-$password = testInput($_POST["password"]);
+$password = htmlspecialchars(stripslashes($_POST["password"]));
 
 if (authenticate($username, $password)) {
-    clearLoginAttempt();
     $_SESSION["loggedIn"] = true;
     header("Location: /src/board.php");
 } else {
-    clearLoginAttempt();
     echo "User not found";
     echo "<button onclick='back()'>volver</button>";
 }

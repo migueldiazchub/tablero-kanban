@@ -18,6 +18,7 @@ session_start();
 <body>
     <main class="login-content">
         <form class="login-form" action="/lib/login.php" method="post">
+            <h2>Iniciar sesión</h2>
             <label class="login-label">
                 Nombre de usuario:
                 <input
@@ -43,6 +44,7 @@ session_start();
                 value="Iniciar sesión" />
         </form>
         <form class="login-form" action="/lib/signup.php" method="post">
+            <h2>Registrarse</h2>
             <label class="login-label">
                 Nombre de usuario:
                 <input
@@ -50,15 +52,6 @@ session_start();
                     name="username"
                     type="text"
                     placeholder="Escoge tu nombre de usuario..."
-                    required />
-            </label>
-            <label class="login-label">
-                Correo electrónico:
-                <input
-                    class="login-input"
-                    name="email"
-                    type="text"
-                    placeholder="Escribe tu correo electrónico..."
                     required />
             </label>
             <label class="login-label">
