@@ -232,8 +232,18 @@ header {
 }
 
 .invited-list {
+  width: 50%;
   padding: 0;
   list-style: none;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.invited-guest {
+  display: flex;
+  justify-content: space-between;
 }
 
 .invitation-form {

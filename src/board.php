@@ -2,8 +2,9 @@
 session_start();
 require "../lib/common.php";
 
-if (isset($_SESSION["username"])) {
-  http_response_code(401);
+if (!isset($_SESSION["username"])) {
+  header("HTTP/1.1 401 Unauthorized");
+  exit;
 }
 
 $projectList = json_decode(getFile("../data/projectList.json"));
@@ -213,7 +214,10 @@ foreach ($projectList as $project) {
       <?php
       if ($isOwner) {
         foreach ($currentProject->guests as $guest) {
-          echo '<li>' . $guest . '</li>';
+          echo '<li class="invited-guest">
+            <p>' . $guest . '</p>
+            <button class="invited-guest-remove">Quitar</button>
+          </li>';
         }
       }
       ?>

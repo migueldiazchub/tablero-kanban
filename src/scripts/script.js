@@ -148,10 +148,14 @@ document
   .querySelector(".newinvite-confirm")
   .addEventListener("click", sendInvite);
 
+document.querySelectorAll(".invited-guest-remove").forEach((el) => {
+  el.addEventListener("click", removeInvite);
+});
+
 // Popup de menú de invitados
 function toggleInviteMenu() {
   document.querySelector("header").classList.toggle("blur");
-  document.querySelector("main").classList.toggle("blur");
+  document.querySelector(".board").classList.toggle("blur");
   document.querySelector(".invited-menu-popup").classList.toggle("hidden");
   if (
     document.querySelector(".invited-menu-popup").classList.contains("hidden")
@@ -159,6 +163,9 @@ function toggleInviteMenu() {
     document
       .querySelector(".invite-menu-toggle")
       .addEventListener("click", toggleInviteMenu);
+
+    document.querySelector(".invitation-form").classList.add("hidden");
+    document.querySelector(".invited-add").classList.remove("hidden");
   } else {
     document
       .querySelector(".invite-menu-toggle")
@@ -168,10 +175,63 @@ function toggleInviteMenu() {
 
 function toggleNewInvite(e) {
   e.target.closest("dialog").querySelector("form").classList.toggle("hidden");
+  e.target.closest("dialog").querySelector("input").value = "";
+  e.target
+    .closest("dialog")
+    .querySelector(".invited-add")
+    .classList.toggle("hidden");
 }
 
-function sendInvite() {
-  const url = "/lib/invite.php";
+async function sendInvite() {
+  const urlParams = new URLSearchParams(document.location.search);
+  const invitedName = document.querySelector(".invite-input").value;
+  try {
+    const response = await fetch("/lib/invite.php", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        owner: urlParams.get("owner"),
+        projectName: urlParams.get("pname"),
+        invited: invitedName,
+      }),
+    });
+    if (!response.ok) {
+      throw new Error("Nope");
+    } else {
+      console.log(await response.text());
+      window.location.href = window.location.href;
+    }
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+async function removeInvite(e) {
+  const urlParams = new URLSearchParams(document.location.search);
+  const invitedName = e.target.closest("li").querySelector("p").textContent;
+  try {
+    const response = await fetch("/lib/removeInvite.php", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        owner: urlParams.get("owner"),
+        projectName: urlParams.get("pname"),
+        invited: invitedName,
+      }),
+    });
+    if (!response.ok) {
+      throw new Error("Nope");
+    } else {
+      console.log(await response.text());
+      window.location.href = window.location.href;
+    }
+  } catch (err) {
+    console.error(err);
+  }
 }
 
 // Gestión de los eventos relacionados con crear una tarjeta o cancelar la creación
