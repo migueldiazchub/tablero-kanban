@@ -1,0 +1,28 @@
+{
+  "project_name": "test",
+  "cards": [
+    {
+      "section": "idea",
+      "title": "sample idea",
+      "description": "yep yep yep",
+      "tasklist": [{ "task": "got it", "check": true }]
+    },
+    {
+      "section": "doing",
+      "title": "what the dog doin",
+      "description": "what it doin",
+      "tasklist": [
+        { "task": "rly what it doin", "check": true },
+        { "task": "the dog", "check": false },
+        { "task": "what the dog doin bro", "check": true },
+        { "task": "mysterious", "check": false }
+      ]
+    },
+    {
+      "section": "done",
+      "title": "done did it",
+      "description": "",
+      "tasklist": [{ "task": "yeah i did", "check": true }]
+    }
+  ]
+}

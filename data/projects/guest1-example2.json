@@ -1,1 +1,27 @@
-{"project_id":"p12347","project_name":"example2","cards":[{"section":"idea","title":"Alien","description":"ayyy lmao","tasklist":[]},{"section":"todo","title":"App(Repo)","description":"Documentaci\u00f3n t\u00e9cnica","tasklist":[{"task":"principales funciones","check":false},{"task":"diagrama de clases","check":false},{"task":"problemas y soluciones","check":false}]},{"section":"todo","title":"video","description":"con audio","tasklist":[]}]}
+{
+  "project_name": "example2",
+  "cards": [
+    {
+      "section": "idea",
+      "title": "Alien",
+      "description": "ayyy lmao",
+      "tasklist": []
+    },
+    {
+      "section": "todo",
+      "title": "App(Repo)",
+      "description": "Documentaci\u00f3n t\u00e9cnica",
+      "tasklist": [
+        { "task": "principales funciones", "check": false },
+        { "task": "diagrama de clases", "check": false },
+        { "task": "problemas y soluciones", "check": false }
+      ]
+    },
+    {
+      "section": "todo",
+      "title": "video",
+      "description": "con audio",
+      "tasklist": []
+    }
+  ]
+}

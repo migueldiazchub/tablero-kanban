@@ -55,6 +55,7 @@ async function loadProject() {
 const update = new Event("update");
 document.addEventListener("update", sendCardData);
 
+// POST al php que guarda el json del proyecto
 async function sendCardData() {
   const urlParams = new URLSearchParams(document.location.search);
   const fileLocation = `${urlParams.get("owner")}-${urlParams.get("pname")}.json`;
@@ -106,7 +107,8 @@ document
 // Control de popup de crear proyecto
 function toggleProjectMenu() {
   document.querySelector("header").classList.toggle("blur");
-  document.querySelector("main").classList.toggle("blur");
+  document.querySelector(".empty").classList.toggle("blur");
+  document.querySelector(".board").classList.toggle("blur");
   document.querySelector(".project-creation-popup").classList.toggle("hidden");
   if (
     document
@@ -123,8 +125,30 @@ function toggleProjectMenu() {
   }
 }
 
-// PENDING: creating project not defined
-async function createProject() {}
+// Creación de un proyecto
+async function createProject(e) {
+  const newProjectName = e.target
+    .closest("dialog")
+    .querySelector("input").value;
+  try {
+    const response = await fetch("/lib/createProject.php", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        projectName: newProjectName,
+      }),
+    });
+    if (!response.ok) {
+      throw new Error("Nope");
+    } else {
+      window.location.href = await response.text();
+    }
+  } catch (err) {
+    console.error(err);
+  }
+}
 
 // Eventos relacionados con la lista de invitados
 if (document.querySelector(".invite-menu-toggle")) {
@@ -173,6 +197,7 @@ function toggleInviteMenu() {
   }
 }
 
+// Mostrar o esconder el input para añadir invitado
 function toggleNewInvite(e) {
   e.target.closest("dialog").querySelector("form").classList.toggle("hidden");
   e.target.closest("dialog").querySelector("input").value = "";
@@ -182,6 +207,7 @@ function toggleNewInvite(e) {
     .classList.toggle("hidden");
 }
 
+// POST a un php que añade el nombre del invitado a un array de invitados del proyecto
 async function sendInvite() {
   const urlParams = new URLSearchParams(document.location.search);
   const invitedName = document.querySelector(".invite-input").value;
@@ -208,6 +234,7 @@ async function sendInvite() {
   }
 }
 
+// POST a un php que retira un invitado del array de invitados
 async function removeInvite(e) {
   const urlParams = new URLSearchParams(document.location.search);
   const invitedName = e.target.closest("li").querySelector("p").textContent;
