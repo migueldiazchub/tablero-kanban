@@ -67,6 +67,7 @@ session_start();
                 Confirmar contraseña:
                 <input
                     class="login-input"
+                    name="confirmpassword"
                     type="password"
                     placeholder="Escribe tu contraseña de nuevo..."
                     required />

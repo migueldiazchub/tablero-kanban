@@ -48,14 +48,16 @@ foreach ($projectList as $project) {
 
 <body>
   <header>
-    Kanban
+    Usuario: <?php echo $_SESSION["username"] ?>
+    <h2><?php if ($currentProject !== "") {
+          echo $currentProject->project_name;
+        } ?></h2>
     <?php
     if ($isOwner === false) {
       echo "Modo invitado, no se pueden cambiar las tarjetas de sitio";
     }
     ?>
     <nav>
-      <button class="newproject-start">Crear proyecto</button>
       <?php
       if ($isOwner) {
         echo '<button class="newcard-start">Crear tarjeta</button>' . PHP_EOL;
@@ -65,6 +67,7 @@ foreach ($projectList as $project) {
       <button class="logout">Cerrar sesión</button>
     </nav>
   </header>
+
   <main class="empty <?php if ($currentProject !== "") {
                         echo 'hidden';
                       } ?>">
@@ -121,6 +124,7 @@ foreach ($projectList as $project) {
             }
           }
           ?>
+          <button class="newproject-start">Crear proyecto</button>
         </section>
         <section class="guest-project-list project-list <?php if ($isOwner !== false) echo 'hidden' ?>">
           <?php
@@ -254,26 +258,3 @@ foreach ($projectList as $project) {
 </body>
 
 </html>
-
-<!-- 
-<article class="card">
-  <h2>Título</h2>
-  <p>Mondongo mondongo mondongo</p>
-  <hr />
-  <ul>
-    <li>
-      <label>
-        Es verdad
-        <input name="task" type="checkbox" />
-      </label>
-    </li>
-    <li>
-      <label>
-        No
-        <input name="task" type="checkbox" />
-      </label>
-    </li>
-  </ul>
-  <button class="card-delete-button">Borrar</button>
-</article>
--->

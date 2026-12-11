@@ -280,7 +280,7 @@ document.querySelector(".newcard-add-task").addEventListener("click", addTask);
 // Este comportamiento se controla en la función addCard();
 function toggleAddMenu() {
   document.querySelector("header").classList.toggle("blur");
-  document.querySelector("main").classList.toggle("blur");
+  document.querySelector(".board").classList.toggle("blur");
   document.querySelector(".card-creation-popup").classList.toggle("hidden");
   if (
     document.querySelector(".card-creation-popup").classList.contains("hidden")
