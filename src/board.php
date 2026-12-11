@@ -48,15 +48,17 @@ foreach ($projectList as $project) {
 
 <body>
   <header>
-    Usuario: <?php echo $_SESSION["username"] ?>
-    <h2><?php if ($currentProject !== "") {
-          echo $currentProject->project_name;
-        } ?></h2>
-    <?php
-    if ($isOwner === false) {
-      echo "Modo invitado, no se pueden cambiar las tarjetas de sitio";
-    }
-    ?>
+    <div>
+      <p>
+        Usuario: <?php echo $_SESSION["username"] ?> 
+        <button class="logout">Cerrar sesión</button>
+      </p>
+      <p><?php
+      if ($isOwner === false) {
+        echo "Modo invitado, no se pueden cambiar las tarjetas de sitio";
+      }
+      ?></p>
+    </div>
     <nav>
       <?php
       if ($isOwner) {
@@ -64,10 +66,15 @@ foreach ($projectList as $project) {
         echo '<button class="invite-menu-toggle">Ver invitados</button>';
       }
       ?>
-      <button class="logout">Cerrar sesión</button>
     </nav>
   </header>
-
+  </div>
+  <h2 class="board-project-title <?php if($currentProject === ""){ echo "hidden"; } ?>">
+    <?php if ($currentProject !== "") {
+        echo $currentProject->project_name;
+      } 
+    ?>
+  </h2>
   <main class="empty <?php if ($currentProject !== "") {
                         echo 'hidden';
                       } ?>">
@@ -96,7 +103,8 @@ foreach ($projectList as $project) {
   </main>
 
   <!-- Menú lateral para cambiar de tablero -->
-  <section>
+  
+  <section class="drawer">
     <div class="drawer-control"></div>
     <div class="selection-drawer">
       <h2 class="selection-header">Proyectos</h2>
@@ -117,9 +125,9 @@ foreach ($projectList as $project) {
           } else {
             foreach ($ownedProjects as $project) {
               echo '<a href="/src/board.php?owner=' . $_SESSION["username"] . '&pname=' . $project . '">
-                <article class="project">
-                <h3 class="project-name">' . $project . '</h3>
-                </article>
+                  <article class="project">
+                  <h3 class="project-name">' . $project . '</h3>
+                  </article>
                 </a>';
             }
           }

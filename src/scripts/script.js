@@ -108,6 +108,7 @@ document
 function toggleProjectMenu() {
   document.querySelector("header").classList.toggle("blur");
   document.querySelector(".empty").classList.toggle("blur");
+  document.querySelector(".board-project-title").classList.toggle("blur");
   document.querySelector(".board").classList.toggle("blur");
   document.querySelector(".project-creation-popup").classList.toggle("hidden");
   if (
@@ -179,6 +180,8 @@ document.querySelectorAll(".invited-guest-remove").forEach((el) => {
 // Popup de menú de invitados
 function toggleInviteMenu() {
   document.querySelector("header").classList.toggle("blur");
+  document.querySelector(".empty").classList.toggle("blur");
+  document.querySelector(".board-project-title").classList.toggle("blur");
   document.querySelector(".board").classList.toggle("blur");
   document.querySelector(".invited-menu-popup").classList.toggle("hidden");
   if (
@@ -280,6 +283,8 @@ document.querySelector(".newcard-add-task").addEventListener("click", addTask);
 // Este comportamiento se controla en la función addCard();
 function toggleAddMenu() {
   document.querySelector("header").classList.toggle("blur");
+  document.querySelector(".empty").classList.toggle("blur");
+  document.querySelector(".board-project-title").classList.toggle("blur");
   document.querySelector(".board").classList.toggle("blur");
   document.querySelector(".card-creation-popup").classList.toggle("hidden");
   if (
@@ -331,9 +336,21 @@ function deleteTask(e) {
  * @returns Element
  */
 function createCardElement(newtitle, newdesc, tasklist) {
+  // Color aleatorio
+  const randomNum = Math.floor(Math.random() * 5);
+  const colorList = ["red", "orange", "yellow", "green", "blue"];
+  const randomColor = colorList[randomNum];
+
   // Elemento article contenedor raíz
   const card = document.createElement("article");
-  card.classList.add("card");
+  card.classList.add("card", `card-${randomColor}`);
+
+  let randomRotation = Math.random() / 200;
+  const randomDirection = Math.random();
+  if (randomDirection < 0.5) {
+    randomRotation = 1 - randomRotation;
+  }
+  card.style.transform = `rotate(${randomRotation}turn)`;
 
   // Título y descripción opcional
   const title = document.createElement("h3");
@@ -379,7 +396,9 @@ function createCardElement(newtitle, newdesc, tasklist) {
 
     // Última comprobación para no añadir una lista de tareas vacía
     if (taskList.querySelector("li") !== null) {
-      card.appendChild(document.createElement("hr"));
+      const separator = document.createElement("hr");
+      separator.classList.add(`card-${randomColor}-fold`);
+      card.appendChild(separator);
       card.appendChild(taskList);
     }
   }
@@ -389,6 +408,11 @@ function createCardElement(newtitle, newdesc, tasklist) {
   button.textContent = "Borrar";
   button.addEventListener("click", deleteCard);
   card.appendChild(button);
+
+  // Detalle del pliegue
+  const fold = document.createElement("div");
+  fold.classList.add("card-fold", `card-${randomColor}-fold`);
+  card.appendChild(fold);
 
   return card;
 }

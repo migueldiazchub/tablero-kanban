@@ -37,11 +37,14 @@ session_start();
                     placeholder="Escribe tu contraseña..."
                     required />
             </label>
-            <input
+            <button 
                 id="login-submit"
                 class="login-input"
                 type="submit"
-                value="Iniciar sesión" />
+                value="Iniciar sesión" 
+                >
+                Iniciar sesión
+            </button>
         </form>
         <form class="login-form" action="/lib/signup.php" method="post">
             <h2>Registrarse</h2>
@@ -72,11 +75,13 @@ session_start();
                     placeholder="Escribe tu contraseña de nuevo..."
                     required />
             </label>
-            <input
+            <button
                 id="login-submit"
                 class="login-input"
                 type="submit"
-                value="Registrarse" />
+                >
+                Registrarse
+            </button>
         </form>
 </body>
 

@@ -1,7 +1,1 @@
-[
-  { "username": "owner1", "password": "qwerty" },
-  { "username": "guest1", "password": "asdfg" },
-  { "username": "guest2", "password": "zxczxc" },
-  { "username": "owner2", "password": "qwerty" },
-  { "username": "testuser", "password": "asdzxc" }
-]
+[{"username":"owner1","password":"qwerty"},{"username":"guest1","password":"asdfg"},{"username":"guest2","password":"zxczxc"},{"username":"owner2","password":"qwerty"},{"username":"testuser","password":"asdzxc"},{"username":"nuevo","password":"yeye"}]
