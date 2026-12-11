@@ -8,7 +8,7 @@ session_start();
 <head>
     <meta charset='utf-8'>
     <meta name='viewport' content='width=device-width, initial-scale=1'>
-    <title>Page Title</title>
+    <title>Iniciar sesión</title>
     <link rel='stylesheet' href='/src/css/style.css'>
     <link
         rel="stylesheet"
@@ -37,12 +37,11 @@ session_start();
                     placeholder="Escribe tu contraseña..."
                     required />
             </label>
-            <button 
+            <button
                 id="login-submit"
                 class="login-input"
                 type="submit"
-                value="Iniciar sesión" 
-                >
+                value="Iniciar sesión">
                 Iniciar sesión
             </button>
         </form>
@@ -78,8 +77,7 @@ session_start();
             <button
                 id="login-submit"
                 class="login-input"
-                type="submit"
-                >
+                type="submit">
                 Registrarse
             </button>
         </form>
